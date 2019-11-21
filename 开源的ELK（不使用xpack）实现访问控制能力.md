@@ -6,7 +6,7 @@ es有两个端口，http端口和transport端口，默认是9200和9300.在集�
 # 3、kibana问题# 
 kibana默认不用登陆直接访问，就进去了，但这样肯定不安全，这个时间再去iptables做源地址的限制，其实已经不靠谱了，毕竟终端的ip是动态的，也不方便。这个时候就可以借助nginx的能力，很不错。
 # 4、通过nginx设置账号密码访问，反向代理kibana# 
-## （1）安全nginx
+## （1）安装nginx
 这个网上教程很多，不在说了。yum安装各种以来包、官网下载nginx，tar -xzvf 解压，编译安装 ./configure --prefix=/opt/nginx_install，中间有报错，各种no found，以及最后还有nginx error log file:"/opt/nginx_install/logs/error.log" ，不好处理，最后网上一查，忽略就行了，直接make && make install.
 然后进入sbin目录，./nginx 启动，打开就可以访问主页，安装成功。
 ## （2）配置账号密码
@@ -37,5 +37,6 @@ c、测试
         proxy_pass http://192.168.10.128:5601$request_uri;
     }
 这里注意不要写http://192.168.10.128:5601/app/kibana 这样的链接。而且nginx的配置文件，行末要用分号。
-## （4）重启启动nginx，访问http://192.168.10.128，输入账号密码，可以正常访问kibana。
+## （4）重启启动nginx、验证效果
+访问http://192.168.10.128，输入账号密码，可以正常访问kibana。
 关于https的问题，这个配置一下证书就行了。
